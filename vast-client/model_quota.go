@@ -24,16 +24,16 @@ type Quota struct {
 	// Quota guid
 	Guid *string `json:"guid,omitempty"`
 	// The name
-	Name *string `json:"name,omitempty"`
-	Url *string `json:"url,omitempty"`
-	Title *string `json:"title,omitempty"`
-	State *string `json:"state,omitempty"`
-	SyncState *string `json:"sync_state,omitempty"`
+	Name        *string `json:"name,omitempty"`
+	Url         *string `json:"url,omitempty"`
+	Title       *string `json:"title,omitempty"`
+	State       *string `json:"state,omitempty"`
+	SyncState   *string `json:"sync_state,omitempty"`
 	PrettyState *string `json:"pretty_state,omitempty"`
 	// Directory path
 	Path *string `json:"path,omitempty"`
 	// Quota enforcement pretty grace period in seconds, minutes, hours or days. Example: 90m
-	PrettyGracePeriod *string `json:"pretty_grace_period,omitempty"`
+	PrettyGracePeriod           *string `json:"pretty_grace_period,omitempty"`
 	PrettyGracePeriodExpiration *string `json:"pretty_grace_period_expiration,omitempty"`
 	// Quota enforcement grace period in seconds, minutes, hours or days. Example: 90m
 	GracePeriod *string `json:"grace_period,omitempty"`
@@ -44,16 +44,16 @@ type Quota struct {
 	// Hard quota limit
 	HardLimit *int64 `json:"hard_limit,omitempty"`
 	// Hard inodes quota limit
-	HardLimitInodes *int32 `json:"hard_limit_inodes,omitempty"`
+	HardLimitInodes *int64 `json:"hard_limit_inodes,omitempty"`
 	// Soft inodes quota limit
-	SoftLimitInodes *int32 `json:"soft_limit_inodes,omitempty"`
+	SoftLimitInodes *int64 `json:"soft_limit_inodes,omitempty"`
 	// Used inodes
-	UsedInodes *int32 `json:"used_inodes,omitempty"`
+	UsedInodes *int64 `json:"used_inodes,omitempty"`
 	// Used capacity in bytes
 	UsedCapacity *int64 `json:"used_capacity,omitempty"`
 	// Used capacity in TB
-	UsedCapacityTb *float32 `json:"used_capacity_tb,omitempty"`
-	UsedLimitedCapacity *int64 `json:"used_limited_capacity,omitempty"`
+	UsedCapacityTb      *float32 `json:"used_capacity_tb,omitempty"`
+	UsedLimitedCapacity *int64   `json:"used_limited_capacity,omitempty"`
 	// Used effective capacity in bytes
 	UsedEffectiveCapacity *int64 `json:"used_effective_capacity,omitempty"`
 	// Used effective capacity in TB
@@ -65,26 +65,26 @@ type Quota struct {
 	// Parent Cluster
 	Cluster *string `json:"cluster,omitempty"`
 	// Parent Cluster ID
-	ClusterId *int32 `json:"cluster_id,omitempty"`
-	SystemId *int32 `json:"system_id,omitempty"`
-	DefaultUserQuota *DefaultQuota `json:"default_user_quota,omitempty"`
-	DefaultGroupQuota *DefaultQuota `json:"default_group_quota,omitempty"`
-	UserQuotas []PartialUserQuota `json:"user_quotas,omitempty"`
-	GroupQuotas []PartialUserQuota `json:"group_quotas,omitempty"`
-	Internal *bool `json:"internal,omitempty"`
-	IsUserQuota *bool `json:"is_user_quota,omitempty"`
-	EnableEmailProviders *bool `json:"enable_email_providers,omitempty"`
-	NumExceededUsers *int32 `json:"num_exceeded_users,omitempty"`
-	NumBlockedUsers *int32 `json:"num_blocked_users,omitempty"`
+	ClusterId            *int32             `json:"cluster_id,omitempty"`
+	SystemId             *int32             `json:"system_id,omitempty"`
+	DefaultUserQuota     *DefaultQuota      `json:"default_user_quota,omitempty"`
+	DefaultGroupQuota    *DefaultQuota      `json:"default_group_quota,omitempty"`
+	UserQuotas           []PartialUserQuota `json:"user_quotas,omitempty"`
+	GroupQuotas          []PartialUserQuota `json:"group_quotas,omitempty"`
+	Internal             *bool              `json:"internal,omitempty"`
+	IsUserQuota          *bool              `json:"is_user_quota,omitempty"`
+	EnableEmailProviders *bool              `json:"enable_email_providers,omitempty"`
+	NumExceededUsers     *int32             `json:"num_exceeded_users,omitempty"`
+	NumBlockedUsers      *int32             `json:"num_blocked_users,omitempty"`
 	// Enable alarms when users or groups are exceeding their limit
-	EnableAlarms *bool `json:"enable_alarms,omitempty"`
+	EnableAlarms         *bool      `json:"enable_alarms,omitempty"`
 	LastUserQuotasUpdate *time.Time `json:"last_user_quotas_update,omitempty"`
 	// The default Email if there is no suffix and no address in the providers
 	DefaultEmail *string `json:"default_email,omitempty"`
 	// Percent of used inodes out of the hard limit
 	PercentInodes *int32 `json:"percent_inodes,omitempty"`
 	// Percent of used capacity out of the hard limit
-	PercentCapacity *int32 `json:"percent_capacity,omitempty"`
+	PercentCapacity      *int32 `json:"percent_capacity,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -588,9 +588,9 @@ func (o *Quota) SetHardLimit(v int64) {
 }
 
 // GetHardLimitInodes returns the HardLimitInodes field value if set, zero value otherwise.
-func (o *Quota) GetHardLimitInodes() int32 {
+func (o *Quota) GetHardLimitInodes() int64 {
 	if o == nil || IsNil(o.HardLimitInodes) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.HardLimitInodes
@@ -598,7 +598,7 @@ func (o *Quota) GetHardLimitInodes() int32 {
 
 // GetHardLimitInodesOk returns a tuple with the HardLimitInodes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Quota) GetHardLimitInodesOk() (*int32, bool) {
+func (o *Quota) GetHardLimitInodesOk() (*int64, bool) {
 	if o == nil || IsNil(o.HardLimitInodes) {
 		return nil, false
 	}
@@ -614,15 +614,15 @@ func (o *Quota) HasHardLimitInodes() bool {
 	return false
 }
 
-// SetHardLimitInodes gets a reference to the given int32 and assigns it to the HardLimitInodes field.
-func (o *Quota) SetHardLimitInodes(v int32) {
+// SetHardLimitInodes gets a reference to the given int64 and assigns it to the HardLimitInodes field.
+func (o *Quota) SetHardLimitInodes(v int64) {
 	o.HardLimitInodes = &v
 }
 
 // GetSoftLimitInodes returns the SoftLimitInodes field value if set, zero value otherwise.
-func (o *Quota) GetSoftLimitInodes() int32 {
+func (o *Quota) GetSoftLimitInodes() int64 {
 	if o == nil || IsNil(o.SoftLimitInodes) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.SoftLimitInodes
@@ -630,7 +630,7 @@ func (o *Quota) GetSoftLimitInodes() int32 {
 
 // GetSoftLimitInodesOk returns a tuple with the SoftLimitInodes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Quota) GetSoftLimitInodesOk() (*int32, bool) {
+func (o *Quota) GetSoftLimitInodesOk() (*int64, bool) {
 	if o == nil || IsNil(o.SoftLimitInodes) {
 		return nil, false
 	}
@@ -646,15 +646,15 @@ func (o *Quota) HasSoftLimitInodes() bool {
 	return false
 }
 
-// SetSoftLimitInodes gets a reference to the given int32 and assigns it to the SoftLimitInodes field.
-func (o *Quota) SetSoftLimitInodes(v int32) {
+// SetSoftLimitInodes gets a reference to the given int64 and assigns it to the SoftLimitInodes field.
+func (o *Quota) SetSoftLimitInodes(v int64) {
 	o.SoftLimitInodes = &v
 }
 
 // GetUsedInodes returns the UsedInodes field value if set, zero value otherwise.
-func (o *Quota) GetUsedInodes() int32 {
+func (o *Quota) GetUsedInodes() int64 {
 	if o == nil || IsNil(o.UsedInodes) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.UsedInodes
@@ -662,7 +662,7 @@ func (o *Quota) GetUsedInodes() int32 {
 
 // GetUsedInodesOk returns a tuple with the UsedInodes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Quota) GetUsedInodesOk() (*int32, bool) {
+func (o *Quota) GetUsedInodesOk() (*int64, bool) {
 	if o == nil || IsNil(o.UsedInodes) {
 		return nil, false
 	}
@@ -678,8 +678,8 @@ func (o *Quota) HasUsedInodes() bool {
 	return false
 }
 
-// SetUsedInodes gets a reference to the given int32 and assigns it to the UsedInodes field.
-func (o *Quota) SetUsedInodes(v int32) {
+// SetUsedInodes gets a reference to the given int64 and assigns it to the UsedInodes field.
+func (o *Quota) SetUsedInodes(v int64) {
 	o.UsedInodes = &v
 }
 
@@ -1452,7 +1452,7 @@ func (o *Quota) SetPercentCapacity(v int32) {
 }
 
 func (o Quota) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1692,5 +1692,3 @@ func (v *NullableQuota) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

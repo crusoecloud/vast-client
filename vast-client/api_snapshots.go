@@ -339,7 +339,7 @@ type SnapshotsAPISnapshotsListRequest struct {
 	page *int32
 	pageSize *int32
 	path *string
-	pathStartswith *string
+	pathIcontains *string
 	nameContains *string
 	expirationTime *string
 	protectionPolicyName *string
@@ -367,9 +367,9 @@ func (r SnapshotsAPISnapshotsListRequest) Path(path string) SnapshotsAPISnapshot
 	return r
 }
 
-// Filter by snapshot path prefix (subtree)
-func (r SnapshotsAPISnapshotsListRequest) PathStartswith(pathStartswith string) SnapshotsAPISnapshotsListRequest {
-	r.pathStartswith = &pathStartswith
+// Filter by snapshot path substring (case-insensitive)
+func (r SnapshotsAPISnapshotsListRequest) PathIcontains(pathIcontains string) SnapshotsAPISnapshotsListRequest {
+	r.pathIcontains = &pathIcontains
 	return r
 }
 
@@ -476,8 +476,8 @@ func (a *SnapshotsAPIService) SnapshotsListExecute(r SnapshotsAPISnapshotsListRe
 	if r.path != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "path", r.path, "")
 	}
-	if r.pathStartswith != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "path__startswith", r.pathStartswith, "")
+	if r.pathIcontains != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "path__icontains", r.pathIcontains, "")
 	}
 	if r.nameContains != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "name__contains", r.nameContains, "")

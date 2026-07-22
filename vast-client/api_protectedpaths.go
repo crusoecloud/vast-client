@@ -533,6 +533,7 @@ type ProtectedpathsAPIProtectedpathsListRequest struct {
 	state *string
 	role *string
 	sourceDir *string
+	sourceDirIcontains *string
 	replicationPolicyName *string
 	name *string
 	enabled *string
@@ -560,6 +561,11 @@ func (r ProtectedpathsAPIProtectedpathsListRequest) Role(role string) Protectedp
 
 func (r ProtectedpathsAPIProtectedpathsListRequest) SourceDir(sourceDir string) ProtectedpathsAPIProtectedpathsListRequest {
 	r.sourceDir = &sourceDir
+	return r
+}
+
+func (r ProtectedpathsAPIProtectedpathsListRequest) SourceDirIcontains(sourceDirIcontains string) ProtectedpathsAPIProtectedpathsListRequest {
+	r.sourceDirIcontains = &sourceDirIcontains
 	return r
 }
 
@@ -633,6 +639,9 @@ func (a *ProtectedpathsAPIService) ProtectedpathsListExecute(r ProtectedpathsAPI
 	}
 	if r.sourceDir != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "source_dir", r.sourceDir, "")
+	}
+	if r.sourceDirIcontains != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "source_dir__icontains", r.sourceDirIcontains, "")
 	}
 	if r.replicationPolicyName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "replication_policy__name", r.replicationPolicyName, "")

@@ -51,6 +51,8 @@ type ProtectionPolicy struct {
 	Internal *bool `json:"internal,omitempty"`
 	// Indestructible the Protection policy from being deleted
 	Indestructible *bool `json:"indestructible,omitempty"`
+	// Tenant ID the policy is scoped to. Null for a cluster-wide policy.
+	TenantId *int32 `json:"tenant_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -809,6 +811,38 @@ func (o *ProtectionPolicy) SetIndestructible(v bool) {
 	o.Indestructible = &v
 }
 
+// GetTenantId returns the TenantId field value if set, zero value otherwise.
+func (o *ProtectionPolicy) GetTenantId() int32 {
+	if o == nil || IsNil(o.TenantId) {
+		var ret int32
+		return ret
+	}
+	return *o.TenantId
+}
+
+// GetTenantIdOk returns a tuple with the TenantId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProtectionPolicy) GetTenantIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.TenantId) {
+		return nil, false
+	}
+	return o.TenantId, true
+}
+
+// HasTenantId returns a boolean if a field has been set.
+func (o *ProtectionPolicy) HasTenantId() bool {
+	if o != nil && !IsNil(o.TenantId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTenantId gets a reference to the given int32 and assigns it to the TenantId field.
+func (o *ProtectionPolicy) SetTenantId(v int32) {
+	o.TenantId = &v
+}
+
 func (o ProtectionPolicy) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -888,6 +922,9 @@ func (o ProtectionPolicy) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Indestructible) {
 		toSerialize["indestructible"] = o.Indestructible
 	}
+	if !IsNil(o.TenantId) {
+		toSerialize["tenant_id"] = o.TenantId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -933,6 +970,7 @@ func (o *ProtectionPolicy) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "sync_interval")
 		delete(additionalProperties, "internal")
 		delete(additionalProperties, "indestructible")
+		delete(additionalProperties, "tenant_id")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -28,7 +28,7 @@ type ProtectionpoliciesCreateRequest struct {
 	// ID of the remote peer. Specify ID of a ReplicationTarget (aka S3 replication peer) if clone_type is CLOUD_REPLICATION. Specify the ID of a NativeReplicationRemoteTarget if clone_type is NATIVE_REPLICATION.
 	TargetObjectId *int32 `json:"target_object_id,omitempty"`
 	// Defines the schedule for snapshot creation and the local and remote retention policies.
-	Frames map[string]interface{} `json:"frames,omitempty"`
+	Frames []Frame `json:"frames,omitempty"`
 	// The prefix for names of snapshots created by the policy
 	Prefix *string `json:"prefix,omitempty"`
 	// Specify the type of data protection. CLOUD_REPLICATION is S3 backup. LOCAL means local snapshots without replication.
@@ -37,6 +37,8 @@ type ProtectionpoliciesCreateRequest struct {
 	Indestructible *bool `json:"indestructible,omitempty"`
 	// Indicates if Protection Policy will be used for vast catalogue. There may only be 1 such policy.
 	BigCatalog *bool `json:"big_catalog,omitempty"`
+	// Tenant ID. Scopes the policy to a single tenant. Omit for a cluster-wide policy.
+	TenantId *int32 `json:"tenant_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -188,9 +190,9 @@ func (o *ProtectionpoliciesCreateRequest) SetTargetObjectId(v int32) {
 }
 
 // GetFrames returns the Frames field value if set, zero value otherwise.
-func (o *ProtectionpoliciesCreateRequest) GetFrames() map[string]interface{} {
+func (o *ProtectionpoliciesCreateRequest) GetFrames() []Frame {
 	if o == nil || IsNil(o.Frames) {
-		var ret map[string]interface{}
+		var ret []Frame
 		return ret
 	}
 	return o.Frames
@@ -198,9 +200,9 @@ func (o *ProtectionpoliciesCreateRequest) GetFrames() map[string]interface{} {
 
 // GetFramesOk returns a tuple with the Frames field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProtectionpoliciesCreateRequest) GetFramesOk() (map[string]interface{}, bool) {
+func (o *ProtectionpoliciesCreateRequest) GetFramesOk() ([]Frame, bool) {
 	if o == nil || IsNil(o.Frames) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Frames, true
 }
@@ -214,8 +216,8 @@ func (o *ProtectionpoliciesCreateRequest) HasFrames() bool {
 	return false
 }
 
-// SetFrames gets a reference to the given map[string]interface{} and assigns it to the Frames field.
-func (o *ProtectionpoliciesCreateRequest) SetFrames(v map[string]interface{}) {
+// SetFrames gets a reference to the given []Frame and assigns it to the Frames field.
+func (o *ProtectionpoliciesCreateRequest) SetFrames(v []Frame) {
 	o.Frames = v
 }
 
@@ -347,6 +349,38 @@ func (o *ProtectionpoliciesCreateRequest) SetBigCatalog(v bool) {
 	o.BigCatalog = &v
 }
 
+// GetTenantId returns the TenantId field value if set, zero value otherwise.
+func (o *ProtectionpoliciesCreateRequest) GetTenantId() int32 {
+	if o == nil || IsNil(o.TenantId) {
+		var ret int32
+		return ret
+	}
+	return *o.TenantId
+}
+
+// GetTenantIdOk returns a tuple with the TenantId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProtectionpoliciesCreateRequest) GetTenantIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.TenantId) {
+		return nil, false
+	}
+	return o.TenantId, true
+}
+
+// HasTenantId returns a boolean if a field has been set.
+func (o *ProtectionpoliciesCreateRequest) HasTenantId() bool {
+	if o != nil && !IsNil(o.TenantId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTenantId gets a reference to the given int32 and assigns it to the TenantId field.
+func (o *ProtectionpoliciesCreateRequest) SetTenantId(v int32) {
+	o.TenantId = &v
+}
+
 func (o ProtectionpoliciesCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -384,6 +418,9 @@ func (o ProtectionpoliciesCreateRequest) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.BigCatalog) {
 		toSerialize["big_catalog"] = o.BigCatalog
 	}
+	if !IsNil(o.TenantId) {
+		toSerialize["tenant_id"] = o.TenantId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -415,6 +452,7 @@ func (o *ProtectionpoliciesCreateRequest) UnmarshalJSON(data []byte) (err error)
 		delete(additionalProperties, "clone_type")
 		delete(additionalProperties, "indestructible")
 		delete(additionalProperties, "big_catalog")
+		delete(additionalProperties, "tenant_id")
 		o.AdditionalProperties = additionalProperties
 	}
 

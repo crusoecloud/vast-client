@@ -228,6 +228,7 @@ type ProtectionpoliciesAPIProtectionpoliciesListRequest struct {
 	page *string
 	targetName *string
 	name *string
+	tenantId *int32
 }
 
 func (r ProtectionpoliciesAPIProtectionpoliciesListRequest) Page(page string) ProtectionpoliciesAPIProtectionpoliciesListRequest {
@@ -244,6 +245,12 @@ func (r ProtectionpoliciesAPIProtectionpoliciesListRequest) TargetName(targetNam
 // Filter by protection policy name
 func (r ProtectionpoliciesAPIProtectionpoliciesListRequest) Name(name string) ProtectionpoliciesAPIProtectionpoliciesListRequest {
 	r.name = &name
+	return r
+}
+
+// Filter by tenant. Specify tenant ID. Cluster-wide policies carry no tenant and are excluded when this is set.
+func (r ProtectionpoliciesAPIProtectionpoliciesListRequest) TenantId(tenantId int32) ProtectionpoliciesAPIProtectionpoliciesListRequest {
+	r.tenantId = &tenantId
 	return r
 }
 
@@ -295,6 +302,9 @@ func (a *ProtectionpoliciesAPIService) ProtectionpoliciesListExecute(r Protectio
 	}
 	if r.name != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "name", r.name, "")
+	}
+	if r.tenantId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "tenant_id", r.tenantId, "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -28,7 +28,7 @@ type ProtectedPath struct {
 	// replication policy id
 	ReplicationPolicy *string `json:"replication_policy,omitempty"`
 	// protection policy id
-	ProtectionPolicyId *string `json:"protection_policy_id,omitempty"`
+	ProtectionPolicyId *int32 `json:"protection_policy_id,omitempty"`
 	// protection policy name
 	ProtectionPolicyName *string `json:"protection_policy_name,omitempty"`
 	// start/pause replication
@@ -45,10 +45,10 @@ type ProtectedPath struct {
 	Health *string `json:"health,omitempty"`
 	LastRestorePointCreationTime *string `json:"last_restore_point_creation_time,omitempty"`
 	LastUploadingRestorePointState *string `json:"last_uploading_restore_point_state,omitempty"`
-	LastUploadingRestorePointPhysicalSize *string `json:"last_uploading_restore_point_physical_size,omitempty"`
-	LastUploadingRestorePointLogicalSize *string `json:"last_uploading_restore_point_logical_size,omitempty"`
+	LastUploadingRestorePointPhysicalSize *int64 `json:"last_uploading_restore_point_physical_size,omitempty"`
+	LastUploadingRestorePointLogicalSize *int64 `json:"last_uploading_restore_point_logical_size,omitempty"`
 	Eta *string `json:"eta,omitempty"`
-	InodeCount *string `json:"inode_count,omitempty"`
+	InodeCount *int64 `json:"inode_count,omitempty"`
 	Progress *string `json:"progress,omitempty"`
 	// Replication Bandwidth
 	Bw *int64 `json:"bw,omitempty"`
@@ -82,8 +82,8 @@ type ProtectedPath struct {
 	RestoreProgress map[string]interface{} `json:"restore_progress,omitempty"`
 	LastUploadingRestorePointProgress *int32 `json:"last_uploading_restore_point_progress,omitempty"`
 	LastRestorePointTime *string `json:"last_restore_point_time,omitempty"`
-	PhysicalSize *int32 `json:"physical_size,omitempty"`
-	LogicalSize *int32 `json:"logical_size,omitempty"`
+	PhysicalSize *int64 `json:"physical_size,omitempty"`
+	LogicalSize *int64 `json:"logical_size,omitempty"`
 	LastSnapshotCreationTime *string `json:"last_snapshot_creation_time,omitempty"`
 	IsLocal *bool `json:"is_local,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -269,9 +269,9 @@ func (o *ProtectedPath) SetReplicationPolicy(v string) {
 }
 
 // GetProtectionPolicyId returns the ProtectionPolicyId field value if set, zero value otherwise.
-func (o *ProtectedPath) GetProtectionPolicyId() string {
+func (o *ProtectedPath) GetProtectionPolicyId() int32 {
 	if o == nil || IsNil(o.ProtectionPolicyId) {
-		var ret string
+		var ret int32
 		return ret
 	}
 	return *o.ProtectionPolicyId
@@ -279,7 +279,7 @@ func (o *ProtectedPath) GetProtectionPolicyId() string {
 
 // GetProtectionPolicyIdOk returns a tuple with the ProtectionPolicyId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProtectedPath) GetProtectionPolicyIdOk() (*string, bool) {
+func (o *ProtectedPath) GetProtectionPolicyIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ProtectionPolicyId) {
 		return nil, false
 	}
@@ -295,8 +295,8 @@ func (o *ProtectedPath) HasProtectionPolicyId() bool {
 	return false
 }
 
-// SetProtectionPolicyId gets a reference to the given string and assigns it to the ProtectionPolicyId field.
-func (o *ProtectedPath) SetProtectionPolicyId(v string) {
+// SetProtectionPolicyId gets a reference to the given int32 and assigns it to the ProtectionPolicyId field.
+func (o *ProtectedPath) SetProtectionPolicyId(v int32) {
 	o.ProtectionPolicyId = &v
 }
 
@@ -621,9 +621,9 @@ func (o *ProtectedPath) SetLastUploadingRestorePointState(v string) {
 }
 
 // GetLastUploadingRestorePointPhysicalSize returns the LastUploadingRestorePointPhysicalSize field value if set, zero value otherwise.
-func (o *ProtectedPath) GetLastUploadingRestorePointPhysicalSize() string {
+func (o *ProtectedPath) GetLastUploadingRestorePointPhysicalSize() int64 {
 	if o == nil || IsNil(o.LastUploadingRestorePointPhysicalSize) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.LastUploadingRestorePointPhysicalSize
@@ -631,7 +631,7 @@ func (o *ProtectedPath) GetLastUploadingRestorePointPhysicalSize() string {
 
 // GetLastUploadingRestorePointPhysicalSizeOk returns a tuple with the LastUploadingRestorePointPhysicalSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProtectedPath) GetLastUploadingRestorePointPhysicalSizeOk() (*string, bool) {
+func (o *ProtectedPath) GetLastUploadingRestorePointPhysicalSizeOk() (*int64, bool) {
 	if o == nil || IsNil(o.LastUploadingRestorePointPhysicalSize) {
 		return nil, false
 	}
@@ -647,15 +647,15 @@ func (o *ProtectedPath) HasLastUploadingRestorePointPhysicalSize() bool {
 	return false
 }
 
-// SetLastUploadingRestorePointPhysicalSize gets a reference to the given string and assigns it to the LastUploadingRestorePointPhysicalSize field.
-func (o *ProtectedPath) SetLastUploadingRestorePointPhysicalSize(v string) {
+// SetLastUploadingRestorePointPhysicalSize gets a reference to the given int64 and assigns it to the LastUploadingRestorePointPhysicalSize field.
+func (o *ProtectedPath) SetLastUploadingRestorePointPhysicalSize(v int64) {
 	o.LastUploadingRestorePointPhysicalSize = &v
 }
 
 // GetLastUploadingRestorePointLogicalSize returns the LastUploadingRestorePointLogicalSize field value if set, zero value otherwise.
-func (o *ProtectedPath) GetLastUploadingRestorePointLogicalSize() string {
+func (o *ProtectedPath) GetLastUploadingRestorePointLogicalSize() int64 {
 	if o == nil || IsNil(o.LastUploadingRestorePointLogicalSize) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.LastUploadingRestorePointLogicalSize
@@ -663,7 +663,7 @@ func (o *ProtectedPath) GetLastUploadingRestorePointLogicalSize() string {
 
 // GetLastUploadingRestorePointLogicalSizeOk returns a tuple with the LastUploadingRestorePointLogicalSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProtectedPath) GetLastUploadingRestorePointLogicalSizeOk() (*string, bool) {
+func (o *ProtectedPath) GetLastUploadingRestorePointLogicalSizeOk() (*int64, bool) {
 	if o == nil || IsNil(o.LastUploadingRestorePointLogicalSize) {
 		return nil, false
 	}
@@ -679,8 +679,8 @@ func (o *ProtectedPath) HasLastUploadingRestorePointLogicalSize() bool {
 	return false
 }
 
-// SetLastUploadingRestorePointLogicalSize gets a reference to the given string and assigns it to the LastUploadingRestorePointLogicalSize field.
-func (o *ProtectedPath) SetLastUploadingRestorePointLogicalSize(v string) {
+// SetLastUploadingRestorePointLogicalSize gets a reference to the given int64 and assigns it to the LastUploadingRestorePointLogicalSize field.
+func (o *ProtectedPath) SetLastUploadingRestorePointLogicalSize(v int64) {
 	o.LastUploadingRestorePointLogicalSize = &v
 }
 
@@ -717,9 +717,9 @@ func (o *ProtectedPath) SetEta(v string) {
 }
 
 // GetInodeCount returns the InodeCount field value if set, zero value otherwise.
-func (o *ProtectedPath) GetInodeCount() string {
+func (o *ProtectedPath) GetInodeCount() int64 {
 	if o == nil || IsNil(o.InodeCount) {
-		var ret string
+		var ret int64
 		return ret
 	}
 	return *o.InodeCount
@@ -727,7 +727,7 @@ func (o *ProtectedPath) GetInodeCount() string {
 
 // GetInodeCountOk returns a tuple with the InodeCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProtectedPath) GetInodeCountOk() (*string, bool) {
+func (o *ProtectedPath) GetInodeCountOk() (*int64, bool) {
 	if o == nil || IsNil(o.InodeCount) {
 		return nil, false
 	}
@@ -743,8 +743,8 @@ func (o *ProtectedPath) HasInodeCount() bool {
 	return false
 }
 
-// SetInodeCount gets a reference to the given string and assigns it to the InodeCount field.
-func (o *ProtectedPath) SetInodeCount(v string) {
+// SetInodeCount gets a reference to the given int64 and assigns it to the InodeCount field.
+func (o *ProtectedPath) SetInodeCount(v int64) {
 	o.InodeCount = &v
 }
 
@@ -1581,9 +1581,9 @@ func (o *ProtectedPath) SetLastRestorePointTime(v string) {
 }
 
 // GetPhysicalSize returns the PhysicalSize field value if set, zero value otherwise.
-func (o *ProtectedPath) GetPhysicalSize() int32 {
+func (o *ProtectedPath) GetPhysicalSize() int64 {
 	if o == nil || IsNil(o.PhysicalSize) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.PhysicalSize
@@ -1591,7 +1591,7 @@ func (o *ProtectedPath) GetPhysicalSize() int32 {
 
 // GetPhysicalSizeOk returns a tuple with the PhysicalSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProtectedPath) GetPhysicalSizeOk() (*int32, bool) {
+func (o *ProtectedPath) GetPhysicalSizeOk() (*int64, bool) {
 	if o == nil || IsNil(o.PhysicalSize) {
 		return nil, false
 	}
@@ -1607,15 +1607,15 @@ func (o *ProtectedPath) HasPhysicalSize() bool {
 	return false
 }
 
-// SetPhysicalSize gets a reference to the given int32 and assigns it to the PhysicalSize field.
-func (o *ProtectedPath) SetPhysicalSize(v int32) {
+// SetPhysicalSize gets a reference to the given int64 and assigns it to the PhysicalSize field.
+func (o *ProtectedPath) SetPhysicalSize(v int64) {
 	o.PhysicalSize = &v
 }
 
 // GetLogicalSize returns the LogicalSize field value if set, zero value otherwise.
-func (o *ProtectedPath) GetLogicalSize() int32 {
+func (o *ProtectedPath) GetLogicalSize() int64 {
 	if o == nil || IsNil(o.LogicalSize) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.LogicalSize
@@ -1623,7 +1623,7 @@ func (o *ProtectedPath) GetLogicalSize() int32 {
 
 // GetLogicalSizeOk returns a tuple with the LogicalSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ProtectedPath) GetLogicalSizeOk() (*int32, bool) {
+func (o *ProtectedPath) GetLogicalSizeOk() (*int64, bool) {
 	if o == nil || IsNil(o.LogicalSize) {
 		return nil, false
 	}
@@ -1639,8 +1639,8 @@ func (o *ProtectedPath) HasLogicalSize() bool {
 	return false
 }
 
-// SetLogicalSize gets a reference to the given int32 and assigns it to the LogicalSize field.
-func (o *ProtectedPath) SetLogicalSize(v int32) {
+// SetLogicalSize gets a reference to the given int64 and assigns it to the LogicalSize field.
+func (o *ProtectedPath) SetLogicalSize(v int64) {
 	o.LogicalSize = &v
 }
 

@@ -30,14 +30,16 @@ type ProtectedpathsCreateRequest struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// protection policy id
 	ProtectionPolicyId *string `json:"protection_policy_id,omitempty"`
-	// where to replicate on the remote
-	TargetExportedDir string `json:"target_exported_dir"`
+	// where to replicate on the remote. Replication only; omit for local snapshots.
+	TargetExportedDir *string `json:"target_exported_dir,omitempty"`
 	// local tenant ID
 	TenantId string `json:"tenant_id"`
 	// remote tenant guid
 	RemoteTenantGuid *string `json:"remote_tenant_guid,omitempty"`
 	// replication group sync interval
 	SyncInterval *int32 `json:"sync_interval,omitempty"`
+	// Indicates whether the protected path supports global access streams, async replication streams, or sync replication.
+	Capabilities *string `json:"capabilities,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -47,11 +49,10 @@ type _ProtectedpathsCreateRequest ProtectedpathsCreateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProtectedpathsCreateRequest(name string, sourceDir string, targetExportedDir string, tenantId string) *ProtectedpathsCreateRequest {
+func NewProtectedpathsCreateRequest(name string, sourceDir string, tenantId string) *ProtectedpathsCreateRequest {
 	this := ProtectedpathsCreateRequest{}
 	this.Name = name
 	this.SourceDir = sourceDir
-	this.TargetExportedDir = targetExportedDir
 	this.TenantId = tenantId
 	return &this
 }
@@ -208,28 +209,36 @@ func (o *ProtectedpathsCreateRequest) SetProtectionPolicyId(v string) {
 	o.ProtectionPolicyId = &v
 }
 
-// GetTargetExportedDir returns the TargetExportedDir field value
+// GetTargetExportedDir returns the TargetExportedDir field value if set, zero value otherwise.
 func (o *ProtectedpathsCreateRequest) GetTargetExportedDir() string {
-	if o == nil {
+	if o == nil || IsNil(o.TargetExportedDir) {
 		var ret string
 		return ret
 	}
-
-	return o.TargetExportedDir
+	return *o.TargetExportedDir
 }
 
-// GetTargetExportedDirOk returns a tuple with the TargetExportedDir field value
+// GetTargetExportedDirOk returns a tuple with the TargetExportedDir field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ProtectedpathsCreateRequest) GetTargetExportedDirOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.TargetExportedDir) {
 		return nil, false
 	}
-	return &o.TargetExportedDir, true
+	return o.TargetExportedDir, true
 }
 
-// SetTargetExportedDir sets field value
+// HasTargetExportedDir returns a boolean if a field has been set.
+func (o *ProtectedpathsCreateRequest) HasTargetExportedDir() bool {
+	if o != nil && !IsNil(o.TargetExportedDir) {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetExportedDir gets a reference to the given string and assigns it to the TargetExportedDir field.
 func (o *ProtectedpathsCreateRequest) SetTargetExportedDir(v string) {
-	o.TargetExportedDir = v
+	o.TargetExportedDir = &v
 }
 
 // GetTenantId returns the TenantId field value
@@ -320,6 +329,38 @@ func (o *ProtectedpathsCreateRequest) SetSyncInterval(v int32) {
 	o.SyncInterval = &v
 }
 
+// GetCapabilities returns the Capabilities field value if set, zero value otherwise.
+func (o *ProtectedpathsCreateRequest) GetCapabilities() string {
+	if o == nil || IsNil(o.Capabilities) {
+		var ret string
+		return ret
+	}
+	return *o.Capabilities
+}
+
+// GetCapabilitiesOk returns a tuple with the Capabilities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProtectedpathsCreateRequest) GetCapabilitiesOk() (*string, bool) {
+	if o == nil || IsNil(o.Capabilities) {
+		return nil, false
+	}
+	return o.Capabilities, true
+}
+
+// HasCapabilities returns a boolean if a field has been set.
+func (o *ProtectedpathsCreateRequest) HasCapabilities() bool {
+	if o != nil && !IsNil(o.Capabilities) {
+		return true
+	}
+
+	return false
+}
+
+// SetCapabilities gets a reference to the given string and assigns it to the Capabilities field.
+func (o *ProtectedpathsCreateRequest) SetCapabilities(v string) {
+	o.Capabilities = &v
+}
+
 func (o ProtectedpathsCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -341,13 +382,18 @@ func (o ProtectedpathsCreateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProtectionPolicyId) {
 		toSerialize["protection_policy_id"] = o.ProtectionPolicyId
 	}
-	toSerialize["target_exported_dir"] = o.TargetExportedDir
+	if !IsNil(o.TargetExportedDir) {
+		toSerialize["target_exported_dir"] = o.TargetExportedDir
+	}
 	toSerialize["tenant_id"] = o.TenantId
 	if !IsNil(o.RemoteTenantGuid) {
 		toSerialize["remote_tenant_guid"] = o.RemoteTenantGuid
 	}
 	if !IsNil(o.SyncInterval) {
 		toSerialize["sync_interval"] = o.SyncInterval
+	}
+	if !IsNil(o.Capabilities) {
+		toSerialize["capabilities"] = o.Capabilities
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -364,7 +410,6 @@ func (o *ProtectedpathsCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"name",
 		"source_dir",
-		"target_exported_dir",
 		"tenant_id",
 	}
 
@@ -404,6 +449,7 @@ func (o *ProtectedpathsCreateRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "tenant_id")
 		delete(additionalProperties, "remote_tenant_guid")
 		delete(additionalProperties, "sync_interval")
+		delete(additionalProperties, "capabilities")
 		o.AdditionalProperties = additionalProperties
 	}
 

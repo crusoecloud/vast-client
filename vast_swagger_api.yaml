@@ -9901,6 +9901,12 @@ paths:
           in: "path"
           description: "View ID"
           name: "id"
+        -
+          type: "boolean"
+          required: false
+          in: "query"
+          description: "Force view removal"
+          name: "force"
       description: "This endpoint deletes a view."
       tags:
         - "views"

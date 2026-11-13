@@ -830,6 +830,13 @@ type ViewsAPIViewsDeleteRequest struct {
 	ctx        context.Context
 	ApiService *ViewsAPIService
 	id         string
+	force      *bool
+}
+
+// Force View removal
+func (r ViewsAPIViewsDeleteRequest) Force(force bool) ViewsAPIViewsDeleteRequest {
+	r.force = &force
+	return r
 }
 
 func (r ViewsAPIViewsDeleteRequest) Execute() (*http.Response, error) {
@@ -872,6 +879,9 @@ func (a *ViewsAPIService) ViewsDeleteExecute(r ViewsAPIViewsDeleteRequest) (*htt
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.force != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "force", r.force, "")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
